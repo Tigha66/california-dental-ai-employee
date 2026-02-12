@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦷 California Dental AI Employee | Smart Scheduling & Outreach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .glow { box-shadow: 0 0 40px rgba(79,181,181,0.3); }
+        .pulse-glow { animation: pulse-glow 2s infinite; }
+        @keyframes pulse-glow { 0%,100%{box-shadow:0_0_20px_rgba(79,181,181,0.4)} 50%{box-shadow:0_0_40px_rgba(79,181,181,0.8)} }
+        .typing { animation: blink 1s infinite; }
+        @keyframes blink { 50%{opacity:0} }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+    </style>
+</head>
+<body class="text-white p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-3 mb-4">
+                <div class="w-16 h-16 bg-gradient-to-br from-[#4FB5B5] to-teal-400 rounded-2xl flex items-center justify-center text-4xl">🦷</div>
+                <div>
+                    <h1 class="text-3xl font-bold">California Dental AI Employee</h1>
+                    <p class="text-slate-400">Autonomous Scheduling & Outreach Agent</p>
+                </div>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-500/20 rounded-full text-green-400">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="font-medium">Active & Ready</span>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="grid lg:grid-cols-3 gap-6">
+            
+            <!-- Main Chat Interface -->
+            <div class="lg:col-span-2">
+                <div class="glass rounded-3xl overflow-hidden">
+                    <!-- Tabs -->
+                    <div class="flex border-b border-white/10">
+                        <button onclick="switchTab('chat')" class="tab-btn flex-1 py-4 px-6 font-semibold text-[#4FB5B5] border-b-2 border-[#4FB5B5]">💬 Patient Chat</button>
+                        <button onclick="switchTab('qualify')" class="tab-btn flex-1 py-4 px-6 font-semibold text-slate-400 hover:text-white">📋 Qualify Patients</button>
+                        <button onclick="switchTab('outreach')" class="tab-btn flex-1 py-4 px-6 font-semibold text-slate-400 hover:text-white">📧 Outreach</button>
+                    </div>
+
+                    <!-- Chat Tab -->
+                    <div id="tab-chat" class="tab-content">
+                        <div id="chat-messages" class="h-96 overflow-y-auto p-6 space-y-4 bg-black/20">
+                            <!-- Welcome Message -->
+                            <div class="flex gap-3 slide-in">
+                                <div class="w-10 h-10 bg-[#4FB5B5] rounded-full flex items-center justify-center flex-shrink-0">🦷</div>
+                                <div class="glass rounded-2xl rounded-tl-none p-4 max-w-[80%]">
+                                    <p class="text-sm">👋 Hi! I'm the California Dental AI Assistant. How can I help you today?</p>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <button onclick="quickAsk('Book cleaning')" class="px-3 py-1 bg-[#4FB5B5]/20 rounded-full text-xs text-[#4FB5B5] hover:bg-[#4FB5B5]/30">📅 Book cleaning</button>
+                                        <button onclick="quickAsk('Hours')" class="px-3 py-1 bg-[#4FB5B5]/20 rounded-full text-xs text-[#4FB5B5] hover:bg-[#4FB5B5]/30">🕐 Hours</button>
+                                        <button onclick="quickAsk('Price')" class="px-3 py-1 bg-[#4FB5B5]/20 rounded-full text-xs text-[#4FB5B5] hover:bg-[#4FB5B5]/30">💰 Prices</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div id="typing-indicator" class="hidden px-6 pb-2">
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 bg-[#4FB5B5] rounded-full flex items-center justify-center flex-shrink-0">🦷</div>
+                                <div class="glass rounded-2xl rounded-tl-none p-4">
+                                    <div class="flex gap-1">
+                                        <span class="w-2 h-2 bg-[#4FB5B5] rounded-full typing" style="animation-delay:0s"></span>
+                                        <span class="w-2 h-2 bg-[#4FB5B5] rounded-full typing" style="animation-delay:0.2s"></span>
+                                        <span class="w-2 h-2 bg-[#4FB5B5] rounded-full typing" style="animation-delay:0.4s"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input -->
+                        <div class="p-4 border-t border-white/10">
+                            <form onsubmit="sendMessage(event)" class="flex gap-3">
+                                <input type="text" id="chat-input" placeholder="Type your message..." 
+                                    class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#4FB5B5]">
+                                <button type="submit" class="bg-[#4FB5B5] hover:bg-[#3fa3a3] px-6 rounded-xl font-semibold transition">Send</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Qualify Tab -->
+                    <div id="tab-qualify" class="tab-content hidden">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-4">👤 Patient Qualification Form</h3>
+                            <form onsubmit="qualifyPatient(event)" class="space-y-4">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm text-slate-400 mb-2">Full Name *</label>
+                                        <input type="text" id="q-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm text-slate-400 mb-2">Phone *</label>
+                                        <input type="tel" id="q-phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]">
+                                    </div>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm text-slate-400 mb-2">Email</label>
+                                        <input type="email" id="q-email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm text-slate-400 mb-2">Insurance</label>
+                                        <select id="q-insurance" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]">
+                                            <option value="none">No Insurance</option>
+                                            <option value="delta">Delta Dental</option>
+                                            <option value="ppo">PPO</option>
+                                            <option value="hmo">HMO</option>
+                                            <option value="medi-cal">Medi-Cal</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-400 mb-2">Primary Concern</label>
+                                    <select id="q-concern" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]">
+                                        <option value="cleaning">Routine Cleaning</option>
+                                        <option value="pain">Tooth Pain</option>
+                                        <option value="whitening">Teeth Whitening</option>
+                                        <option value="implant">Dental Implants</option>
+                                        <option value="emergency">Emergency</option>
+                                        <option value="checkup">General Checkup</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-400 mb-2">Urgency Level</label>
+                                    <div class="flex gap-4">
+                                        <label class="flex items-center gap-2"><input type="radio" name="urgency" value="low" checked> Routine</label>
+                                        <label class="flex items-center gap-2"><input type="radio" name="urgency" value="medium"> Soon</label>
+                                        <label class="flex items-center gap-2"><input type="radio" name="urgency" value="high"> Urgent</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-400 mb-2">Notes</label>
+                                    <textarea id="q-notes" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#4FB5B5]" placeholder="Additional patient information..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-[#4FB5B5] hover:bg-[#3fa3a3] py-4 rounded-xl font-semibold transition glow">Qualify & Book</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Outreach Tab -->
+                    <div id="tab-outreach" class="tab-content hidden">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-4">📧 Automated Outreach Dashboard</h3>
+                            
+                            <!-- Channel Stats -->
+                            <div class="grid grid-cols-4 gap-4 mb-6">
+                                <div class="glass rounded-xl p-4 text-center">
+                                    <div class="text-2xl mb-2">📧</div>
+                                    <div class="text-lg font-bold">1,247</div>
+                                    <div class="text-xs text-slate-400">Emails Sent</div>
+                                </div>
+                                <div class="glass rounded-xl p-4 text-center">
+                                    <div class="text-2xl mb-2">📱</div>
+                                    <div class="text-lg font-bold">892</div>
+                                    <div class="text-xs text-slate-400">DMs Sent</div>
+                                </div>
+                                <div class="glass rounded-xl p-4 text-center">
+                                    <div class="text-2xl mb-2">📞</div>
+                                    <div class="text-lg font-bold">456</div>
+                                    <div class="text-xs text-slate-400">Calls Made</div>
+                                </div>
+                                <div class="glass rounded-xl p-4 text-center">
+                                    <div class="text-2xl mb-2">💼</div>
+                                    <div class="text-lg font-bold">234</div>
+                                    <div class="text-xs text-slate-400">LinkedIn</div>
+                                </div>
+                            </div>
+
+                            <!-- Outreach Actions -->
+                            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                <button onclick="startCampaign('email')" class="glass rounded-xl p-6 hover:bg-white/10 transition text-left">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-2xl">📧</div>
+                                        <div>
+                                            <h4 class="font-bold">Email Campaign</h4>
+                                            <p class="text-sm text-slate-400">Send promotional emails to leads</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="startCampaign('instagram')" class="glass rounded-xl p-6 hover:bg-white/10 transition text-left">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center text-2xl">📸</div>
+                                        <div>
+                                            <h4 class="font-bold">Instagram DMs</h4>
+                                            <p class="text-sm text-slate-400">Automated Instagram outreach</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="startCampaign('cold-call')" class="glass rounded-xl p-6 hover:bg-white/10 transition text-left">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-2xl">📞</div>
+                                        <div>
+                                            <h4 class="font-bold">Cold Calls</h4>
+                                            <p class="text-sm text-slate-400">AI-powered phone outreach</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="startCampaign('linkedin')" class="glass rounded-xl p-6 hover:bg-white/10 transition text-left">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-blue-600/20 rounded-xl flex items-center justify-center text-2xl">💼</div>
+                                        <div>
+                                            <h4 class="font-bold">LinkedIn Messages</h4>
+                                            <p class="text-sm text-slate-400">Professional networking</p>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- Campaign Log -->
+                            <div class="glass rounded-xl p-4">
+                                <h4 class="font-bold mb-3">📊 Campaign Activity</h4>
+                                <div id="campaign-log" class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2 text-green-400"><span>✅</span> System initialized</div>
+                                    <div class="flex items-center gap-2 text-blue-400"><span>📧</span> Email campaign ready</div>
+                                    <div class="flex items-center gap-2 text-pink-400"><span>📱</span> Instagram connected</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar - Stats & Quick Actions -->
+            <div class="space-y-6">
+                <!-- Performance Stats -->
+                <div class="glass rounded-3xl p-6">
+                    <h3 class="text-lg font-bold mb-4">📈 Today's Performance</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Appointments Booked</span>
+                                <span class="font-bold text-green-400">23</span>
+                            </div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-green-500 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Leads Qualified</span>
+                                <span class="font-bold text-blue-400">47</span>
+                            </div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-500 rounded-full" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Outreach Messages</span>
+                                <span class="font-bold text-purple-400">156</span>
+                            </div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-purple-500 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Response Rate</span>
+                                <span class="font-bold text-yellow-400">34%</span>
+                            </div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-500 rounded-full" style="width: 34%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="glass rounded-3xl p-6">
+                    <h3 class="text-lg font-bold mb-4">📅 Upcoming Appointments</h3>
+                    <div id="appointments-list" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="glass rounded-3xl p-6">
+                    <h3 class="text-lg font-bold mb-4">⚡ Quick Actions</h3>
+                    <div class="space-y-2">
+                        <button onclick="runDemo()" class="w-full py-3 bg-gradient-to-r from-[#4FB5B5] to-teal-400 rounded-xl font-semibold text-sm hover:opacity-90 transition">
+                            🎭 Run Demo with Fake Data
+                        </button>
+                        <button onclick="generateReport()" class="w-full py-3 glass rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                            📊 Generate Report
+                        </button>
+                        <button onclick="exportData()" class="w-full py-3 glass rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                            💾 Export Patient Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="glass rounded-3xl p-6">
+                    <h3 class="text-lg font-bold mb-4">📞 Clinic Info</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#4FB5B5]">📍</span>
+                            <span>San Fernando, CA</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#4FB5B5]">📞</span>
+                            <span>(818) 561-3880</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#4FB5B5]">🦷</span>
+                            <span>Dr. Anush Petrosyan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fake Data for Demo
+        const fakePatients = [
+            { name: 'Sarah Johnson', phone: '(555) 123-4567', concern: 'Teeth Whitening', insurance: 'PPO', urgency: 'low' },
+            { name: 'Mike Chen', phone: '(555) 234-5678', concern: 'Tooth Pain', insurance: 'Delta', urgency: 'high' },
+            { name: 'Emily Davis', phone: '(555) 345-6789', concern: 'Dental Implants', insurance: 'None', urgency: 'medium' },
+            { name: 'James Wilson', phone: '(555) 456-7890', concern: 'Routine Cleaning', insurance: 'HMO', urgency: 'low' }
+        ];
+
+        const upcomingAppointments = [
+            { name: 'Maria Garcia', service: 'Cleaning', time: '9:00 AM', date: 'Today' },
+            { name: 'John Smith', service: 'Checkup', time: '10:30 AM', date: 'Today' },
+            { name: 'Lisa Brown', service: 'Whitening', time: '2:00 PM', date: 'Tomorrow' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAppointments();
+        });
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('text-[#4FB5B5]', 'border-b-2', 'border-[#4FB5B5]');
+                b.classList.add('text-slate-400');
+            });
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            event.target.classList.add('text-[#4FB5B5]', 'border-b-2', 'border-[#4FB5B5]');
+            event.target.classList.remove('text-slate-400');
+        }
+
+        function renderAppointments() {
+            const container = document.getElementById('appointments-list');
+            container.innerHTML = upcomingAppointments.map(apt => `
+                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl">
+                    <div class="w-10 h-10 bg-[#4FB5B5]/20 rounded-full flex items-center justify-center text-sm font-bold">${apt.name[0]}</div>
+                    <div>
+                        <p class="font-medium text-sm">${apt.name}</p>
+                        <p class="text-xs text-slate-400">${apt.service} • ${apt.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function quickAsk(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+
+        function sendMessage(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            document.getElementById('typing-indicator').classList.remove('hidden');
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+            // Simulate AI response
+            setTimeout(() => {
+                document.getElementById('typing-indicator').classList.add('hidden');
+                const response = generateResponse(message);
+                addMessage(response.text, 'bot', response.suggestions);
+            }, 1500);
+        }
+
+        function addMessage(text, type, suggestions = []) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = `flex gap-3 slide-in ${type === 'user' ? 'justify-end' : ''}`;
+            div.innerHTML = type === 'user' 
+                ? `<div class="bg-[#4FB5B5] text-white rounded-2xl rounded-tr-none p-4 max-w-[80%]">${text}</div>
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">👤</div>`
+                : `<div class="w-10 h-10 bg-[#4FB5B5] rounded-full flex items-center justify-center flex-shrink-0">🦷</div>
+                    <div class="glass rounded-2xl rounded-tl-none p-4 max-w-[80%]">${text}</div>`;
+            
+            if (suggestions.length > 0) {
+                div.querySelector('.glass, .bg-\\[\\#4FB5B5\\]').innerHTML += `
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        ${suggestions.map(s => `<button onclick="quickAsk('${s}')" class="px-3 py-1 bg-[#4FB5B5]/20 rounded-full text-xs text-[#4FB5B5] hover:bg-[#4FB5B5]/30">${s}</button>`).join('')}
+                    </div>
+                `;
+            }
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateResponse(message) {
+            const lower = message.toLowerCase();
+            let text = '';
+            let suggestions = [];
+
+            if (lower.includes('book') || lower.includes('cleaning')) {
+                text = 'I\'d be happy to help you book a cleaning! Our routine cleaning is $99 and takes about 45 minutes. What date and time works best for you? We\'re open Mon-Sat 9AM-6PM.';
+                suggestions = ['Book for tomorrow', 'Check available times', 'What\'s included?'];
+            } else if (lower.includes('hour') || lower.includes('open')) {
+                text = '🕐 Our hours are:\n• Mon-Fri: 9AM-6PM\n• Saturday: 9AM-4PM\n• Sunday: Closed\n\nEmergency? Call (818) 561-3880!';
+                suggestions = ['Book appointment', 'Emergency'];
+            } else if (lower.includes('price') || lower.includes('cost') || lower.includes('how much')) {
+                text = '💰 Our prices:\n• Cleaning: $99\n• Checkup: $79\n• Whitening: $249\n• Filling: $199\n• Implant Consultation: $149\n\nWe accept most insurance plans!';
+                suggestions = ['Book cleaning', 'Insurance info', 'Payment plans'];
+            } else if (lower.includes('pain') || lower.includes('emergency')) {
+                text = '🚨 If you\'re experiencing pain, we recommend scheduling as soon as possible. We offer same-day emergency appointments! Please call (818) 561-3880 immediately for urgent issues.';
+                suggestions = ['Schedule emergency', 'Call now'];
+            } else if (lower.includes('doctor') || lower.includes('petrosyan')) {
+                text = 'Dr. Anush Petrosyan is our lead dentist! He\'s a board-certified specialist in implants and cosmetic dentistry. He\'s especially great with nervous patients and kids! 😊';
+                suggestions = ['Book with Dr. Petrosyan', 'Book consultation'];
+            } else {
+                text = 'I\'m here to help! I can assist with:\n• Booking appointments\n• Answering questions about services\n• Providing pricing information\n• Scheduling emergencies\n\nWhat would you like to know?';
+                suggestions = ['Book appointment', 'Prices', 'Hours', 'Emergency'];
+            }
+
+            return { text, suggestions };
+        }
+
+        function qualifyPatient(e) {
+            e.preventDefault();
+            const patient = {
+                name: document.getElementById('q-name').value,
+                phone: document.getElementById('q-phone').value,
+                email: document.getElementById('q-email').value,
+                insurance: document.getElementById('q-insurance').value,
+                concern: document.getElementById('q-concern').value,
+                urgency: document.querySelector('input[name="urgency"]:checked').value,
+                notes: document.getElementById('q-notes').value
+            };
+
+            // Simulate qualification
+            const score = calculateQualificationScore(patient);
+            const message = score >= 70 
+                ? `✅ ${patient.name} has been qualified! ${patient.concern === 'emergency' ? 'Priority scheduling recommended.' : 'Booking recommended.'}`
+                : `⚠️ ${patient.name} needs follow-up. Qualification score: ${score}%`;
+
+            alert(message);
+            e.target.reset();
+        }
+
+        function calculateQualificationScore(patient) {
+            let score = 50;
+            if (patient.urgency === 'high') score += 30;
+            else if (patient.urgency === 'medium') score += 15;
+            if (patient.concern === 'cleaning' || patient.concern === 'checkup') score += 10;
+            if (patient.insurance !== 'none') score += 10;
+            return Math.min(score, 100);
+        }
+
+        function startCampaign(channel) {
+            const channels = {
+                'email': '📧 Email Campaign',
+                'instagram': '📸 Instagram DM Campaign',
+                'cold-call': '📞 Cold Call Campaign',
+                'linkedin': '💼 LinkedIn Outreach'
+            };
+            
+            alert(`🚀 Starting ${channels[channel]}...\n\nThis would trigger the AI to:\n1. Generate personalized messages\n2. Send to target audience\n3. Track responses\n4. Book qualified leads`);
+            
+            addCampaignLog(channel, 'Campaign started');
+        }
+
+        function addCampaignLog(channel, action) {
+            const log = document.getElementById('campaign-log');
+            const icons = { 'email': '📧', 'instagram': '📸', 'cold-call': '📞', 'linkedin': '💼' };
+            const div = document.createElement('div');
+            div.className = 'flex items-center gap-2 text-green-400';
+            div.innerHTML = `<span>✅</span><span class="text-white">${icons[channel]} ${action} at ${new Date().toLocaleTimeString()}</span>`;
+            log.insertBefore(div, log.firstChild);
+        }
+
+        function runDemo() {
+            alert('🎭 Running Demo with Fake Patient Data...\n\nProcessing 4 fake patients through the AI system.');
+            
+            fakePatients.forEach((patient, i) => {
+                setTimeout(() => {
+                    addMessage(`New lead qualified: ${patient.name} - ${patient.concern} (${patient.insurance} insurance)`, 'system');
+                }, i * 2000);
+            });
+
+            setTimeout(() => {
+                alert('🎉 Demo complete! 4 patients processed and appointments scheduled.');
+            }, fakePatients.length * 2000 + 1000);
+        }
+
+        function generateReport() {
+            const report = `
+📊 Daily Performance Report
+=========================
+📅 Date: ${new Date().toLocaleDateString()}
+
+✅ Appointments Booked: 23
+👥 Patients Qualified: 47
+📧 Outreach Messages: 156
+📞 Response Rate: 34%
+
+Top Services Booked:
+1. Cleaning - 12
+2. Checkup - 7
+3. Whitening - 4
+
+Insurance Breakdown:
+- PPO: 40%
+- Delta: 25%
+- HMO: 20%
+- None: 15%
+            `;
+            alert(report);
+        }
+
+        function exportData() {
+            alert('💾 Exporting patient data...\n\nFormat: CSV\nRecords: ' + fakePatients.length);
+        }
+
+        // Add system message helper
+        function addMessage(text, role, suggestions = []) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            
+            if (role === 'system') {
+                div.className = 'flex justify-center my-4';
+                div.innerHTML = `<div class="bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-full text-sm">${text}</div>`;
+            } else {
+                div.className = `flex gap-3 slide-in ${role === 'user' ? 'justify-end' : ''}`;
+                div.innerHTML = role === 'user' 
+                    ? `<div class="bg-[#4FB5B5] text-white rounded-2xl rounded-tr-none p-4 max-w-[80%]">${text}</div><div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">👤</div>`
+                    : `<div class="w-10 h-10 bg-[#4FB5B5] rounded-full flex items-center justify-center flex-shrink-0">🦷</div><div class="glass rounded-2xl rounded-tl-none p-4 max-w-[80%]">${text}</div>`;
+            }
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+    </script>
+</body>
+</html>
